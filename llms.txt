@@ -1,0 +1,16 @@
+# PetScore
+
+> PetScore is a free Chrome extension that scores pet food, treats and supplements 0–100 from their ingredient labels, right on the product page. Scores are label-transparency tools, not veterinary advice, and never change because of a commission.
+
+## Install
+- [Add PetScore to Chrome](https://chromewebstore.google.com/detail/nnngpamalgnlgodhfagoekepodmddhmg): install the free extension from the Chrome Web Store.
+
+## Scores
+- [All pet food scores](https://gopetscore.com/scores/): browse all 784 scored products A–Z, grouped by species and category.
+- [Victor Classic Hi-Pro Plus score](https://gopetscore.com/scores/victor-classic-hi-pro-plus.html): see a 99/100 breakdown with no concerns found.
+- [Milk-Bone MaroSnacks score](https://gopetscore.com/scores/milk-bone-marosnacks-small.html): see a 20/100 breakdown with each concern listed separately.
+- [Wuffes 23-in-1 score](https://gopetscore.com/scores/wuffes-23-in-1-multivitamin-soft-chews-dog.html): see a supplement score that flags a front-of-pack claim the label does not support.
+
+## Method
+- [How PetScore scores](https://gopetscore.com/#how): understand the four-part scoring method — protein quality, nutritional balance, clean label, helpful extras.
+- [Privacy Policy](https://gopetscore.com/#privacy): read what the extension collects (no account, no browsing history) and the affiliate disclosure.

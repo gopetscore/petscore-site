@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-  <meta name='impact-site-verification' value='566517c0-875c-4860-8fa9-579699ca8248'>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="assets/petscore-logo.png">
 <meta name='impact-site-verification' value='a36333bf-9ad6-40b9-98a9-3095575e7708'>
 <title>PetScore — Pet Food Scores</title>
+<meta name="description" content="PetScore is a free Chrome extension that scores 784 pet foods, treats and supplements 0–100 from their ingredient labels — right on the product page, before you buy.">
+<link rel="canonical" href="https://gopetscore.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -148,6 +149,7 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
       <a href="#how">How it scores</a>
       <a href="#examples">Examples</a>
       <a href="#coverage">Where it works</a>
+      <a href="scores/">All scores</a>
       
       <a href="#privacy">Privacy</a>
     </nav>
@@ -159,18 +161,18 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">● Free Chrome extension · No account needed</span>
+        <span class="eyebrow">● Live on the Chrome Web Store · Free · No account needed</span>
         <h1>See the score <em>before</em> you buy the food.</h1>
         <p class="lead">PetScore reads the ingredient label on the product page you’re already shopping on and turns it into one clear 0–100 score — with the reasons spelled out, line by line. No hype, no paid placements. The score never changes because of a commission.</p>
         <div class="stats">
-          <div class="stat"><b>737</b><span>products in database</span></div>
+          <div class="stat"><b>784</b><span>products in database</span></div>
           <div class="stat"><b>0–100</b><span>one unified score</span></div>
           <div class="stat"><b>6</b><span>stores covered</span></div>
           <div class="stat"><b>$0</b><span>free, forever</span></div>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#how">See how scoring works ↓</a>
-          <a class="btn btn-secondary" href="#how">How scoring works</a>
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/nnngpamalgnlgodhfagoekepodmddhmg">Add to Chrome — it’s free</a>
+          <a class="btn btn-secondary" href="scores/">Browse all 784 scores</a>
         </div>
         <p class="small" style="margin-top:12px">For dogs &amp; cats · Food, treats &amp; supplements · Scores are label-transparency tools, not veterinary advice.</p>
       </div>
@@ -178,14 +180,14 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
         <img src="assets/dog-eating.jpg" alt="Dog eating kibble from a bowl">
         <div class="score-float" aria-label="Example score card">
           <div class="score-float-head">
-            <div><b>Brutus Bone Broth — Pork + Probiotics</b><br><small>Topper / broth · Clean label 25 / 25</small></div>
-            <div class="big-score">66 <span>/ 100</span></div>
+            <div><b>Victor Classic Hi-Pro Plus</b><br><small>Dry dog food · Protein quality 35 / 35</small></div>
+            <div class="big-score">99 <span>/ 100</span></div>
           </div>
-          <div class="bar"><i style="left:66%"></i></div>
+          <div class="bar"><i style="left:99%"></i></div>
           <div class="bar-labels"><span>0 · Poor</span><span>50</span><span>100 · Excellent</span></div>
           <ul class="concern">
-            <li><span class="dot g"></span><span><b>No concerns found</b> — pork bone broth first, then sweet potato &amp; carrot powders.</span></li>
-            <li><span class="dot g"></span><span><b>Helpful extra</b> — probiotic blend (4 strains + prebiotic), now credited in v0.5.53.</span></li>
+            <li><span class="dot g"></span><span><b>No concerns found</b> — named proteins first, clean label 25 / 25.</span></li>
+            <li><span class="dot g"></span><span><b>Helpful extras</b> — probiotics, taurine and chelated minerals, each credited by name.</span></li>
           </ul>
         </div>
       </div>
@@ -220,7 +222,7 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="wrap">
       <div class="kicker">Real scores from the current build</div>
       <h2>The contrast is the point.</h2>
-      <p class="sub">These are actual scores discussed and verified in the current version (v0.5.53). Click a category to filter the examples.</p>
+      <p class="sub">These are live scores from the current database — 784 products, scored by the same engine as the extension. Open any card for the full breakdown.</p>
       <div class="tabs" role="tablist" aria-label="Example categories">
         <button class="tab active" data-filter="all">All</button>
         <button class="tab" data-filter="food">Food &amp; toppers</button>
@@ -229,34 +231,40 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
       </div>
       <div class="grid3" id="exampleGrid">
         <article class="card ex" data-cat="food">
-          <div class="example-head"><h3>Brutus Bone Broth<br><small style="color:var(--muted);font-weight:500">Pork + Probiotics powder</small></h3><div class="big-score" style="font-size:28px">66</div></div>
-          <div class="bar"><i style="left:66%"></i></div>
-          <p>Broth is a palatability + hydration topper, not a protein source — the 39.3% protein on the dry powder doesn’t change that. Clean label, probiotics credited.</p>
+          <div class="example-head"><h3>Victor Classic Hi-Pro Plus<br><small style="color:var(--muted);font-weight:500">Dry dog food</small></h3><div class="big-score" style="font-size:28px">99</div></div>
+          <div class="bar"><i style="left:99%"></i></div>
+          <p>Named proteins first, no concerns, and a long list of named extras — probiotics, taurine, chelated minerals. This is what the top of the scale looks like.</p>
+          <p style="margin-top:10px"><a href="scores/victor-classic-hi-pro-plus.html">Full breakdown →</a></p>
         </article>
-        <article class="card ex" data-cat="supp">
-          <div class="example-head"><h3>Pure Salmon Oil<br><small style="color:var(--muted);font-weight:500">Supplement · dedicated axis</small></h3><div class="big-score" style="font-size:28px">84</div></div>
-          <div class="bar"><i style="left:84%"></i></div>
-          <p>Single-purpose active is the product itself, so it scores near the top of the supplement scale — the opposite of a “sprinkle” formula.</p>
+        <article class="card ex" data-cat="food">
+          <div class="example-head"><h3>Taste of the Wild Pacific Stream<br><small style="color:var(--muted);font-weight:500">Dry dog food</small></h3><div class="big-score" style="font-size:28px">89</div></div>
+          <div class="bar"><i style="left:89%"></i></div>
+          <p>Strong salmon-led recipe — docked on Clean label because potato appears twice in the list (potato + potato fiber), a classic ingredient split.</p>
+          <p style="margin-top:10px"><a href="scores/taste-of-the-wild-pacific-stream-adult.html">Full breakdown →</a></p>
         </article>
         <article class="card ex" data-cat="treat">
           <div class="example-head"><h3>Pawup Quail Egg Yolk<br><small style="color:var(--muted);font-weight:500">Single-ingredient treat</small></h3><div class="big-score" style="font-size:28px">80</div></div>
           <div class="bar"><i style="left:80%"></i></div>
           <p>One ingredient, nothing to hide. Single-ingredient treats are scored as treats — not compared with complete diets.</p>
+          <p style="margin-top:10px"><a href="scores/pawup-freeze-dried-quail-egg-yolk-dog-cat-treats.html">Full breakdown →</a></p>
+        </article>
+        <article class="card ex" data-cat="food">
+          <div class="example-head"><h3>Brutus Beef Bone Broth<br><small style="color:var(--muted);font-weight:500">Topper / broth · Hip &amp; Joint</small></h3><div class="big-score" style="font-size:28px">64</div></div>
+          <div class="bar"><i style="left:64%"></i></div>
+          <p>Broth is a palatability + hydration topper, not a protein source — scored for the job it actually does, with glucosamine credited as a named extra.</p>
+          <p style="margin-top:10px"><a href="scores/brutus-broth-beef-bone-broth-hip-joint-32oz.html">Full breakdown →</a></p>
         </article>
         <article class="card ex" data-cat="supp">
-          <div class="example-head"><h3>Wuffes 23-in-1<br><small style="color:var(--muted);font-weight:500">Multivitamin chew</small></h3><div class="big-score" style="font-size:28px">59</div></div>
-          <div class="bar"><i style="left:59%"></i></div>
+          <div class="example-head"><h3>Wuffes 23-in-1<br><small style="color:var(--muted);font-weight:500">Multivitamin chew</small></h3><div class="big-score" style="font-size:28px">63</div></div>
+          <div class="bar"><i style="left:63%"></i></div>
           <ul class="concern"><li><span class="dot o"></span><span>Front says “Hip &amp; Joint” — label contains <b>no glucosamine / chondroitin</b>. Flagged in-panel.</span></li></ul>
+          <p style="margin-top:10px"><a href="scores/wuffes-23-in-1-multivitamin-soft-chews-dog.html">Full breakdown →</a></p>
         </article>
         <article class="card ex" data-cat="treat">
-          <div class="example-head"><h3>“Sprinkle” Joint Chew<br><small style="color:var(--muted);font-weight:500">Supplement-style treat</small></h3><div class="big-score" style="font-size:28px">45</div></div>
-          <div class="bar"><i style="left:45%"></i></div>
-          <p>Actives buried at the end of the list in tiny amounts get only base credit. Position in the formula matters — that’s the rule.</p>
-        </article>
-        <article class="card ex" data-cat="treat">
-          <div class="example-head"><h3>Beggin’ Strips<br><small style="color:var(--muted);font-weight:500">Dog treats</small></h3><div class="big-score" style="font-size:28px">32</div></div>
-          <div class="bar"><i style="left:32%"></i></div>
-          <ul class="concern"><li><span class="dot r"></span><span>Low protein quality + multiple label concerns, each listed separately in the full panel.</span></li></ul>
+          <div class="example-head"><h3>Milk-Bone MaroSnacks<br><small style="color:var(--muted);font-weight:500">Dog treats</small></h3><div class="big-score" style="font-size:28px">20</div></div>
+          <div class="bar"><i style="left:20%"></i></div>
+          <ul class="concern"><li><span class="dot r"></span><span>Meat &amp; bone meal, sugar and Red 40 — each concern listed separately in the full panel.</span></li></ul>
+          <p style="margin-top:10px"><a href="scores/milk-bone-marosnacks-small.html">Full breakdown →</a></p>
         </article>
       </div>
     </div>
@@ -269,6 +277,10 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
       <h2>Scores where you already shop.</h2>
       <p class="sub">PetScore works on product pages at <b>Chewy, PetSmart, Petco, Walmart, Target and Amazon</b> — the stores most pet parents already use. Open any pet food, treat or supplement page and the score appears right there. No new store, no new account, nothing extra to check before you buy.</p>
       <p class="sub">PetScore is free. Some retailer links from the score panel are affiliate links: if you buy through one, the store may pay us a small commission at no extra cost to you — that is what keeps PetScore free, and it never changes a score. Full details are in the <a href="#privacy">Privacy Policy</a> below.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/nnngpamalgnlgodhfagoekepodmddhmg">Add to Chrome — it’s free</a>
+        <a class="btn btn-secondary" href="scores/">Browse all 784 scores</a>
+      </div>
     </div>
   </section>
 
