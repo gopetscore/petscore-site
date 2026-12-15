@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to PetScore</title>
+<meta name="description" content="Thanks for installing PetScore — free 0–100 pet food scores from the ingredient label.">
+<style>
+  :root{ --taro:#C7A8DC; --taro-deep:#9B7BC4; --taro-ink:#6E4E9E; --coffee:#6F4E37; --coffee-deep:#4A3325; --cream:#FBF7F0; --ink:#3A2D21; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--cream); color:var(--ink); }
+  .wrap{ max-width:560px; margin:0 auto; padding:48px 20px 40px; text-align:center; }
+  .brand{ font-size:13px; font-weight:700; letter-spacing:2px; color:var(--taro-ink); margin-bottom:18px; }
+  .card{ background:#fff; border:1px solid #EAD9C8; border-radius:18px; padding:34px 28px; box-shadow:0 10px 34px rgba(74,51,37,.10); }
+  .paw{ width:84px; height:84px; margin:0 auto 18px; border-radius:50%; background:radial-gradient(circle at 35% 30%, var(--taro), var(--taro-deep) 72%); border:4px solid #F3E9D2; display:flex; align-items:center; justify-content:center; }
+  h1{ font-size:24px; color:var(--coffee-deep); line-height:1.3; margin-bottom:10px; }
+  p.lead{ font-size:15px; line-height:1.6; color:var(--coffee); margin-bottom:14px; }
+  .state{ font-size:14px; line-height:1.6; color:var(--coffee); background:#F3EAF7; border-radius:12px; padding:14px 16px; margin:16px 0 4px; }
+  .state b{ color:var(--coffee-deep); }
+  .cta{ display:inline-block; margin-top:18px; background:linear-gradient(135deg,var(--taro),var(--taro-deep)); color:#fff; font-size:15px; font-weight:700; text-decoration:none; padding:13px 26px; border-radius:12px; box-shadow:0 8px 20px rgba(155,123,196,.35); }
+  .note{ font-size:12px; color:#A68B70; line-height:1.6; margin-top:20px; }
+  .foot{ font-size:11px; color:#A68B70; margin-top:26px; line-height:1.6; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">PETSCORE</div>
+    <div class="card">
+      <div class="paw">
+        <svg width="44" height="44" viewBox="0 0 100 100" fill="#FBF7F0"><ellipse cx="50" cy="66" rx="22" ry="17"/><ellipse cx="22" cy="44" rx="9" ry="12" transform="rotate(-18 22 44)"/><ellipse cx="40" cy="32" rx="9" ry="13" transform="rotate(-6 40 32)"/><ellipse cx="60" cy="32" rx="9" ry="13" transform="rotate(6 60 32)"/><ellipse cx="78" cy="44" rx="9" ry="12" transform="rotate(18 78 44)"/></svg>
+      </div>
+      <h1 id="headline">Welcome to PetScore</h1>
+      <p class="lead">You're in. Open any pet product page and click the purple PetScore badge to see a 0–100 score from the ingredient label.</p>
+      <div class="state" id="stateBox">Checking your invite…</div>
+      <a class="cta" href="https://www.chewy.com/">Try it on a product page</a>
+      <p class="note">No account needed. PetScore never sees your browsing history — scores are computed on your device from the label.</p>
+    </div>
+    <p class="foot">PetScore scores are from ingredient labels. For education only — not veterinary advice.<br>
+    <a href="/" style="color:var(--taro-ink);">gopetscore.com</a></p>
+  </div>
+<script>
+  /* ===== FILL IN AT DEPLOY TIME =====
+     WORKER_URL: the deployed referral worker origin,
+     e.g. "https://petscore-ref.<subdomain>.workers.dev" (no trailing slash). */
+  var WORKER_URL = 'https://petscore-referral.urbanmoonlightcorp.workers.dev';
+  var EXT_ID = 'nnngpamalgnlgodhfagoekepodmddhmg'; // PetScore on the Chrome Web Store
+
+  (function () {
+    var box = document.getElementById('stateBox');
+    var CODE_RE = /^[A-Z]{4}[0-9][A-Z][0-9]$/;
+
+    function storedRef() {
+      var params = new URLSearchParams(location.search);
+      var fromUrl = (params.get('ref') || '').trim().toUpperCase();
+      if (CODE_RE.test(fromUrl)) return fromUrl;
+      try {
+        var ls = (localStorage.getItem('petscore-ref') || '').trim().toUpperCase();
+        if (CODE_RE.test(ls)) return ls;
+      } catch (e) {}
+      var m = document.cookie.match(/(?:^|;\s*)petscore_ref=([^;]+)/);
+      if (m) {
+        var ck = decodeURIComponent(m[1]).trim().toUpperCase();
+        if (CODE_RE.test(ck)) return ck;
+      }
+      return null;
+    }
+
+    function show(html) { box.innerHTML = html; }
+
+    var ref = storedRef();
+    if (!ref) {
+      show('No invite code found on this device — no problem, PetScore works the same either way. ' +
+           'If a friend invited you, you can enter their code later in <b>PetScore Settings</b>.');
+      return;
+    }
+
+    /* Hand the ref to the extension (it stores it and credits the inviter
+       after your first score), and — since the extension replies with its
+       install id — also POST the credit right away. The worker dedupes
+       per install, so the two paths can never double-count. */
+    function creditNow(installId) {
+      if (!installId || WORKER_URL.indexOf('PLACEHOLDER') >= 0) {
+        show('Invite code <b>' + ref + '</b> saved. Check your first score and your friend gets their reward.');
+        return;
+      }
+      fetch(WORKER_URL + '/ref/credit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: ref, install_id: installId })
+      }).then(function (r) { return r.json(); }).then(function (out) {
+        if (out && (out.credited || out.reason === 'already_credited')) {
+          show('Invite counted — <b>thank you!</b> Your friend just unlocked their Pet Badge. 🐾');
+        } else {
+          show('Invite code <b>' + ref + '</b> saved. Check your first score and your friend gets their reward.');
+        }
+      }).catch(function () {
+        show('Invite code <b>' + ref + '</b> saved. Check your first score and your friend gets their reward.');
+      });
+    }
+
+    if (window.chrome && chrome.runtime && chrome.runtime.sendMessage) {
+      try {
+        chrome.runtime.sendMessage(EXT_ID, { type: 'petscore-ref', code: ref }, function (resp) {
+          if (chrome.runtime.lastError || !resp) {
+            show('Invite code <b>' + ref + '</b> saved. After installing PetScore, check your first score and your friend gets their reward.');
+            return;
+          }
+          creditNow(resp.install_id);
+        });
+      } catch (e) {
+        show('Invite code <b>' + ref + '</b> saved. Check your first score and your friend gets their reward.');
+      }
+    } else {
+      show('Invite code <b>' + ref + '</b> saved. After installing PetScore, check your first score and your friend gets their reward.');
+    }
+  })();
+</script>
+</body>
+</html>
