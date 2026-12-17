@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/petscore-logo.png">
+<title>We Scored 784 Pet Foods by Their Ingredient Labels | PetScore</title>
+<meta name="description" content="PetScore read the ingredient labels of 784 dog and cat foods and scored each one 0–100. The median food scores 76. Here's what separates the top of the list from the bottom — and why words like “natural” and “gourmet” tell you almost nothing.">
+<link rel="canonical" href="https://gopetscore.com/guides/we-scored-784-pet-foods.html">
+<meta property="og:title" content="We Scored 784 Pet Foods by Their Ingredient Labels | PetScore">
+<meta property="og:description" content="PetScore read the ingredient labels of 784 dog and cat foods and scored each one 0–100. The median food scores 76. Here's what separates the top of the list from the bottom — and why words like “natural” and “gourmet” tell you almost nothing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gopetscore.com/guides/we-scored-784-pet-foods.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#FBF7F0; --bg2:#F5EDFA; --bg3:#EFE3F7;
+  --ink:#3B2A20; --ink2:#6F4E37; --muted:#9A7E6B;
+  --line:#E7DBF3; --card:#ffffff;
+  --green:#9B7BC4; --green2:#7E57A8; --mint:#F0E6F8;
+  --amber:#c0560a; --amber-bg:#fff3e6;
+  --red:#c0392b; --orange:#d97a06; --yellow:#b58900;
+  --score-grad:linear-gradient(90deg,#d92d20 0%,#f79009 38%,#fdb022 55%,#7ac74f 78%,#12b76a 100%);
+  --shadow:0 12px 32px rgba(20,33,26,.09);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1D1526; --bg2:#251A33; --bg3:#2E2140;
+    --ink:#F3EDF9; --ink2:#D9C8EC; --muted:#A893C4;
+    --line:#3A2B52; --card:#251A33;
+    --green:#B79ADE; --green2:#C7A8DC; --mint:#33254A;
+    --amber:#f5a66b; --amber-bg:#2e2116;
+    --shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--green2);text-decoration-thickness:1.5px;text-underline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:19px;color:var(--ink);text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:19px}
+@media (prefers-color-scheme: dark){.logo-mark{background:#9B7BC4}}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.nav a{color:var(--ink2);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+@media(max-width:640px){.nav{display:none}}
+.hero{padding:44px 0 28px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green2)}
+h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(2.4rem,5vw,4rem);line-height:.98;letter-spacing:-.02em;margin:16px 0 14px;font-weight:700}
+h1 em{font-style:italic;color:var(--green2)}
+.lead{font-size:18px;color:var(--ink2);max-width:34rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 18px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--green);color:#fff}
+@media (prefers-color-scheme: dark){.btn-primary{background:#9B7BC4}}
+.btn-secondary{background:var(--card);color:var(--ink);border-color:var(--line)}
+.hero-media{position:relative}
+.hero-media img{border-radius:22px;aspect-ratio:4/3.1;object-fit:cover;box-shadow:var(--shadow)}
+.score-float{position:absolute;left:14px;right:14px;bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.score-float-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.score-float-head b{font-size:15px}
+.score-float-head small{color:var(--muted)}
+.big-score{font-size:34px;font-weight:800;line-height:1;white-space:nowrap}
+.big-score span{font-size:14px;color:var(--muted);font-weight:600}
+.bar{height:10px;border-radius:999px;background:var(--score-grad);position:relative;margin:10px 0 6px}
+.bar i{position:absolute;top:50%;width:14px;height:14px;background:#fff;border:2.5px solid #3B2A20;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.bar-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:600}
+section{padding:52px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--ink2);max-width:44rem;margin:0 0 26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--ink2);font-size:15px}
+.module{display:flex;gap:14px}
+.module-num{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:800}
+.module-bar{height:8px;border-radius:999px;background:var(--score-grad);position:relative;margin-top:10px}
+.module-bar i{position:absolute;top:50%;width:12px;height:12px;background:#fff;border:2px solid #3B2A20;border-radius:50%;transform:translate(-50%,-50%)}
+.concern{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.concern li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--ink2)}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.dot.r{background:#d92d20}.dot.o{background:#f79009}.dot.y{background:#fdb022}.dot.g{background:#12b76a}
+.example-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pill{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--bg3);border:1px solid var(--line);padding:5px 9px;border-radius:999px;color:var(--ink2);white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+@media (prefers-color-scheme: dark){.tab.active{background:#9B7BC4}}
+.table-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;background:var(--bg3);padding:13px 14px;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+td{padding:14px;border-top:1px solid var(--line);vertical-align:top}
+td b{color:var(--ink)}
+.warn{background:var(--amber-bg);border:1px solid #f2c48d;border-radius:14px;padding:16px 18px;color:var(--ink)}
+@media (prefers-color-scheme: dark){.warn{border-color:#5a3d22}}
+@media(max-width:760px){
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-top:1px solid var(--line);padding:8px 0}
+  td{border:0;padding:6px 14px}
+  td::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step-n{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+@media (prefers-color-scheme: dark){.step-n{background:#9B7BC4}}
+.step h3{margin:2px 0 6px;font-size:16px}
+.step p{margin:0;color:var(--ink2);font-size:14.5px}
+.copybox{position:relative;background:#2A1B3D;color:#EFE7F8;border-radius:14px;padding:18px 18px 16px;margin-top:12px}
+@media (prefers-color-scheme: dark){.copybox{background:#1B1029;border:1px solid var(--line)}}
+.copybox p{margin:0;font-size:14.5px;line-height:1.65;white-space:pre-wrap}
+.copy-btn{position:absolute;top:12px;right:12px;background:#fff;color:#3B2A20;border:0;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer}
+.copy-btn.done{background:#12b76a;color:#fff}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{display:flex;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14.5px}
+.check-ico{width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}
+.check-ico.you{background:#fff0d6;color:#8a4b00;border:1px solid #f2c48d}
+.check-ico.me{background:var(--mint);color:var(--green);border:1px solid var(--line)}
+.check-ico.done{background:#dcfae6;color:#027a48;border:1px solid #a6f4c5}
+.small{font-size:13.5px;color:var(--muted)}
+.privacy h3{margin:22px 0 6px;font-size:16px}
+.privacy p,.privacy li{color:var(--ink2);font-size:15px}
+.privacy ul{padding-left:20px}
+.split-img{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.split-img img{aspect-ratio:16/10;object-fit:cover;width:100%}
+footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green2);margin-bottom:8px}
+
+
+.article{max-width:880px;margin:0 auto;padding:38px 20px 8px}
+.article h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.04}
+.article h2{margin-top:40px}
+.article p{font-size:16.5px;margin:0 0 16px}
+.article .lead{max-width:none}
+.meta-line{color:var(--muted);font-size:14px;font-weight:600;margin:0 0 6px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+@media(max-width:760px){.stat-row{grid-template-columns:1fr}}
+.score-cell{font-weight:800;font-size:21px;line-height:1.1}
+.mini-bar{height:7px;border-radius:999px;background:var(--score-grad);position:relative;margin-top:7px;width:92px;max-width:100%}
+.mini-bar i{position:absolute;top:50%;width:11px;height:11px;background:#fff;border:2px solid #3B2A20;border-radius:50%;transform:translate(-50%,-50%)}
+.grade-word{font-weight:800;font-size:15px}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+@media(max-width:760px){.vs-grid{grid-template-columns:1fr}}
+.score-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sec-rows{margin-top:14px;display:grid;gap:10px}
+.sec-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px}
+.sec-row .sec-name{color:var(--ink2);font-weight:600}
+.sec-row .sec-pts{font-weight:800}
+.sec-bar{grid-column:1/-1;height:8px;border-radius:999px;background:var(--score-grad);position:relative}
+.sec-bar i{position:absolute;top:50%;width:12px;height:12px;background:#fff;border:2px solid #3B2A20;border-radius:50%;transform:translate(-50%,-50%)}
+.cta-card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:34px 0}
+.cta-card h2{margin-top:0}
+.faq h3{font-size:16.5px;margin:22px 0 6px}
+.faq p{color:var(--ink2);font-size:15.5px}
+.disclaimer{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:34px}
+.footnote{font-size:13px;color:var(--muted);margin-top:10px}
+.more-links{display:grid;gap:10px;margin-top:14px}
+.more-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+.more-links a span{color:var(--muted);font-weight:700;font-size:13.5px;white-space:nowrap}
+.more-links a:hover{border-color:var(--green)}
+td .prod{font-weight:700;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="/"><img src="/assets/petscore-logo.png" alt="PetScore logo" style="width:36px;height:36px;border-radius:10px"> PetScore</a>
+    <nav class="nav" aria-label="Page">
+      <a href="/#how">How it scores</a>
+      <a href="/scores/">All scores</a>
+      <a href="/guides/we-scored-784-pet-foods.html">Guides</a>
+      <a href="/#privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="article">
+<span class="eyebrow">Label study · December 2026</span>
+<h1>We Scored 784 Pet Foods by Their Ingredient Labels. Here's What the Labels Actually Say.</h1>
+<p class="meta-line">784 dog and cat foods · scored 0–100 from the ingredient label alone · December 2026</p>
+<p class="lead">Every pet food bag makes promises. "Natural." "Premium." "Gourmet." "Complete nutrition." The promises live on the front of the bag. The truth lives on the back, in the ingredient list — so that's where we looked.</p>
+<p>PetScore scores pet food from its ingredient label only: protein quality (35 points), nutrient balance (25), clean label (25), and beneficial extras (15). No brand deals, no paid placements — a score never changes because of a commission. We ran 784 dog and cat foods through the same rubric. Here's what came out.</p>
+<div class="stat-row">
+<div class="stat"><b>76</b><span>Median score, all 784 foods</span></div>
+<div class="stat"><b>60 vs 86</b><span>Median with vs without a by-product ingredient in the first 5</span></div>
+<div class="stat"><b>46 vs 84</b><span>Median for corn-first vs named-meat-first foods</span></div>
+</div>
+<h2>The big picture is better than you might expect</h2>
+<p>The median food scores 76 out of 100, and a third of everything we scored lands in "Excellent" territory (85+). Among complete foods — the dry and wet foods meant to be a pet's whole diet — the median is 81, and only about 1 in 20 scores under 50. Most pet food labels are decent. The weak ones cluster in a few predictable places.</p>
+<h2>The bottom of the list shares a recipe</h2>
+<p>The lowest-scoring complete foods — eleven of them, scoring 37 to 44 points — are value-tier staples, and their labels rhyme: corn in some form, or a by-product meal, in the first two ingredients; protein quality scores of 10–17 out of 35; clean-label scores of 0–3 out of 25; and a recurring cast of Red 40, Yellow 5, Yellow 6 and menadione. One pattern stands out across the whole database: when a by-product ingredient appears in the first five ingredients — true for 29% of complete foods — the median score is 60. Without one, the median is 86. And foods that lead with corn (23 of them) post a median of 46, against 84 for foods that lead with a named meat.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Score</th><th>Product</th><th>Protein /35</th><th>Clean label /25</th><th>Label facts driving the score</th></tr></thead>
+<tbody>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">37</span><div class="mini-bar"><i style="left:37%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/pedigree-complete-nutrition-adult-roasted-chicken-vegetable.html">Pedigree Complete Nutrition Adult Roasted Chicken & Vegetable</a></td><td data-label="Protein /35">10</td><td data-label="Clean label /25">3</td><td data-label="Label facts">Ground whole grain corn first, meat and bone meal second; Yellow 5, Yellow 6, Red 40, Blue 2</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">40</span><div class="mini-bar"><i style="left:40%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/dog-chow-complete-adult-beef.html">Purina Dog Chow Complete Adult with Beef Flavor</a></td><td data-label="Protein /35">10</td><td data-label="Clean label /25">0</td><td data-label="Label facts">Whole grain corn first, chicken by-product meal second; meat and bone meal, Red 40, Yellow 5/6, Blue 2, menadione</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">41</span><div class="mini-bar"><i style="left:41%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/dog-chow-complete-adult-chicken.html">Purina Dog Chow Complete Adult with Real Chicken</a></td><td data-label="Protein /35">11</td><td data-label="Clean label /25">0</td><td data-label="Label facts">Corn first, meat and bone meal second; same color and menadione pattern</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">41</span><div class="mini-bar"><i style="left:41%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/cat-dry-plus-ideal-weight.html">Purina ONE +Plus Ideal Weight Turkey (cat)</a></td><td data-label="Protein /35">17</td><td data-label="Clean label /25">0</td><td data-label="Label facts">Turkey first, then corn gluten meal, soybean meal, ground yellow corn; chicken by-product meal in the list</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">42</span><div class="mini-bar"><i style="left:42%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/friskies-surfin-turfin-favorites-dry.html">Friskies Surfin' & Turfin' Favorites (cat)</a></td><td data-label="Protein /35">11</td><td data-label="Clean label /25">0</td><td data-label="Label facts">Ground yellow corn first, chicken by-product meal second; meat and bone meal, Red 40, Yellow 5, Blue 2, menadione</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">42</span><div class="mini-bar"><i style="left:42%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/meow-mix-original-choice.html">Meow Mix Original Choice (cat)</a></td><td data-label="Protein /35">12</td><td data-label="Clean label /25">0</td><td data-label="Label facts">Whole ground corn first; chicken and turkey by-product meals; animal digest, titanium dioxide, Yellow 5/6, Red 40, Blue 2</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">42</span><div class="mini-bar"><i style="left:42%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/dog-chow-complete-adult-lamb.html">Purina Dog Chow Complete Adult Lamb Flavor</a></td><td data-label="Protein /35">12</td><td data-label="Clean label /25">0</td><td data-label="Label facts">Corn first, chicken by-product meal second, meat and bone meal fourth; colors and menadione</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">44</span><div class="mini-bar"><i style="left:44%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/cat-chow-complete-salmon.html">Purina Cat Chow Complete with Real Salmon (cat)</a></td><td data-label="Protein /35">13</td><td data-label="Clean label /25">0</td><td data-label="Label facts">Chicken by-product meal first; Red 40, Yellow 5, Blue 2, menadione</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">44</span><div class="mini-bar"><i style="left:44%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/cat-chow-gentle-sensitive-stomach.html">Purina Cat Chow Sensitive Stomach Gentle (cat)</a></td><td data-label="Protein /35">12</td><td data-label="Clean label /25">0</td><td data-label="Label facts">Turkey by-product meal first, chicken by-product meal also listed; menadione</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">44</span><div class="mini-bar"><i style="left:44%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/dog-chow-little-bites-chicken-beef.html">Purina Dog Chow Adult Little Bites</a></td><td data-label="Protein /35">16</td><td data-label="Clean label /25">0</td><td data-label="Label facts">Corn first, corn gluten meal second, meat and bone meal third; colors and menadione</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#d92d20">44</span><div class="mini-bar"><i style="left:44%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/dog-chow-tender-crunchy-lamb-turkey.html">Purina Dog Chow Tender & Crunchy Lamb & Turkey</a></td><td data-label="Protein /35">16</td><td data-label="Clean label /25">0</td><td data-label="Label facts">Corn first, wheat second, meat and bone meal third; Red 40, Yellow 5, Blue 2, menadione</td></tr>
+</tbody></table></div>
+<p style="margin-top:18px">Here's the part that surprises people: every one of those eleven foods scores 21 to 25 out of 25 on nutrient balance. Their protein and fat percentages look fine. The guaranteed-analysis panel tells you how much protein is in the bag — it says nothing about where that protein came from. That's the gap a label score exists to close.</p>
+<h2>The top of the list is just as consistent</h2>
+<p>Five foods earn a perfect 100, and seven more score 99. They all share the same shape: a named meat or meat meal first, a short list of recognizable ingredients, zero flagged concerns. Victor Classic Hi-Pro Plus (99) is the value standout — $66.49 for a 40-lb bag ($1.67/lb, checked December 2026) buys a label that reads like the premium shelf: beef meal first, four named meat meals in the top six ingredients, and zero flagged concerns. At the other end of the store, treats are the weakest category we score: median 66, with one in five under 50. The food you hand out as a reward is, on label quality, usually worse than the food in the bowl.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Score</th><th>Product</th><th>First ingredients</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">100</span><div class="mini-bar"><i style="left:100%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/wholehearted-small-breed-chicken-brown-rice-dry-dog.html">WholeHearted Small-Breed Chicken & Brown Rice (dog)</a></td><td data-label="First ingredients">Chicken, chicken meal, whole grain brown rice, cracked pearled barley</td><td data-label="Notes">Full marks in all four sections †</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">100</span><div class="mini-bar"><i style="left:100%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/wholehearted-healthy-benefits-easy-digestion-boiled-chicken-dinner-wet-dog.html">WholeHearted Grain-Free Boiled Chicken Dinner (dog wet)</a></td><td data-label="First ingredients">Chicken, chicken broth, water, carrots, pumpkin</td><td data-label="Notes">Full marks in all four sections †</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">100</span><div class="mini-bar"><i style="left:100%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/open-farm-pasture-raised-lamb-ancient-grains-dry-dog-food.html">Open Farm Pasture-Raised Lamb & Ancient Grains (dog)</a></td><td data-label="First ingredients">Lamb, oats, ocean whitefish meal, millet</td><td data-label="Notes">Full marks, zero concerns</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">100</span><div class="mini-bar"><i style="left:100%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/open-farm-harvest-chicken-ancient-grains-dry-dog-food.html">Open Farm Harvest Chicken & Ancient Grains (dog)</a></td><td data-label="First ingredients">Chicken, oats, ocean whitefish meal, millet</td><td data-label="Notes">Full marks, zero concerns</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">100</span><div class="mini-bar"><i style="left:100%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/merrick-classic-healthy-grains-beef.html">Merrick Classic Healthy Grains Real Beef + Ancient Grains (dog)</a></td><td data-label="First ingredients">Deboned beef, pork meal, brown rice, barley</td><td data-label="Notes">Full marks, zero concerns</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">99</span><div class="mini-bar"><i style="left:99%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/victor-classic-hi-pro-plus.html">Victor Classic Hi-Pro Plus (dog)</a></td><td data-label="First ingredients">Beef meal, grain sorghum, chicken fat, pork meal</td><td data-label="Notes">The value standout — $66.49 / 40 lb (Dec 2026)</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">99</span><div class="mini-bar"><i style="left:99%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/canidae-pure-farm-to-bowl-beef-barley-dry-dog.html">Canidae Pure Farm to Bowl Beef & Barley (dog)</a></td><td data-label="First ingredients">Beef, chicken meal, pearled barley, whole grain sorghum</td><td data-label="Notes">Nutrient balance 24/25, everything else full</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">99</span><div class="mini-bar"><i style="left:99%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/orijen-six-fish-dry-dog-food.html">Orijen Six Fish (dog)</a></td><td data-label="First ingredients">Whole herring, salmon, monkfish, Acadian redfish</td><td data-label="Notes">Protein quality 34/35</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">99</span><div class="mini-bar"><i style="left:99%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/orijen-regional-red-dry-dog-food.html">Orijen Regional Red (dog)</a></td><td data-label="First ingredients">Beef, wild boar, lamb, pork</td><td data-label="Notes">Protein quality 34/35</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">99</span><div class="mini-bar"><i style="left:99%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/orijen-amazing-grains-regional-red-dry-dog-food.html">Orijen Amazing Grains Regional Red (dog)</a></td><td data-label="First ingredients">Beef, wild boar, lamb, beef liver</td><td data-label="Notes">Protein quality 34/35</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">99</span><div class="mini-bar"><i style="left:99%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/orijen-cat-kitten-dry-cat-food.html">Orijen Kitten (cat)</a></td><td data-label="First ingredients">Deboned chicken, deboned turkey, eggs, flounder</td><td data-label="Notes">Carries the word “Premium” — and earns it</td></tr>
+<tr><td data-label="Score"><span class="score-cell" style="color:#12b76a">99</span><div class="mini-bar"><i style="left:99%"></i></div></td><td data-label="Product"><a class="prod" href="/scores/wellness-w4.html">Wellness Complete Health Indoor Health (cat)</a></td><td data-label="First ingredients">Deboned chicken, chicken meal, rice, herring meal</td><td data-label="Notes">Nutrient balance 24/25, everything else full</td></tr>
+</tbody></table></div>
+<p class="footnote">† WholeHearted labels as listed by the retailer; ingredient lists cross-checked against independent label transcriptions, December 2026.</p>
+<h2>Now the marketing words</h2>
+<p>We checked every product whose name carries a claim word. "Natural" appears on 67 products; their median score is 75 — identical to the database as a whole. The word predicts nothing. "Gourmet" appears three times and tops out at 66; <a href="/scores/friskies-meaty-bits-gourmet-grill.html">Friskies' Gourmet Grill</a> scores 52, with meat by-products and added color on the label. "Premium" is a coin flip: <a href="/scores/orijen-cat-kitten-dry-cat-food.html">Orijen Kitten</a> carries it at 99, while <a href="/scores/eukanuba-performance-30-20-sport-dry.html">Eukanuba's Premium Performance 30/20</a> scores 57 on a label that starts with chicken by-product meal, corn and brewers rice. Even "Complete" — which is really just regulatory language meaning the food meets AAFCO nutrient profiles — sits at a median of 61, dragged down by budget lines that put the word in the product name.</p>
+<p>None of this means marketing words mark bad food. Some of them ride on genuinely strong labels. It means the words carry no information either way. The ingredient list carries all of it.</p>
+<h2>Four things worth checking on your next bag</h2>
+<div class="steps">
+<div class="step"><div class="step-n">1</div><div><h3>Read the first five ingredients, not the front of the bag</h3><p>A named meat or meat meal first, and no by-product ingredient in the top five, is the single strongest signal in our data (median 84–86 vs 46–60).</p></div></div>
+<div class="step"><div class="step-n">2</div><div><h3>Treat "natural," "premium" and "gourmet" as decoration</h3><p>In 784 labels, they predicted nothing. Flip the bag over.</p></div></div>
+<div class="step"><div class="step-n">3</div><div><h3>Don't let the protein percentage reassure you</h3><p>Every food at the bottom of our list has a respectable guaranteed analysis. Ask where the protein comes from, not just how much there is.</p></div></div>
+<div class="step"><div class="step-n">4</div><div><h3>Watch for colors and splitting</h3><p>13% of complete foods use artificial colors (median score 55), and 16% of all products split one ingredient into several listings — peas, pea flour, pea protein — which pushes each piece further down the list than the whole would sit.</p></div></div>
+</div>
+<p style="margin-top:22px">Every score in this post comes from the label itself, and every product page on gopetscore.com shows the full breakdown — which ingredients earned points, which ones lost them, and why. <a href="/scores/">Look up the food in your pantry</a> and see where it lands.</p>
+<div class="cta-card">
+<h2>See the score before you buy.</h2>
+<p>PetScore reads the ingredient label of the pet food you're shopping for and scores it 0–100, right on the product page — with every reason spelled out. Free, no account needed.</p>
+<div class="cta-row"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/nnngpamalgnlgodhfagoekepodmddhmg">Add to Chrome — it's free</a><a class="btn btn-secondary" href="/scores/">Browse all scores</a></div>
+</div>
+<h2>Compare two labels side by side</h2>
+<div class="more-links">
+<a href="/compare/purina-pro-plan-vs-royal-canin.html">Purina Pro Plan vs Royal Canin <span>62 vs 60</span></a>
+<a href="/compare/blue-buffalo-vs-purina-pro-plan.html">Blue Buffalo vs Purina Pro Plan <span>96 vs 62</span></a>
+<a href="/compare/orijen-vs-acana.html">Orijen vs Acana <span>98 vs 95</span></a>
+</div>
+<div class="disclaimer">
+<p>PetScore scores reflect ingredient labels only and are for education. They are not veterinary advice and don't measure how any individual pet will do on a food. If your pet has a medical condition, your veterinarian's guidance comes first. Scores as of December 2026; formulas change, so check the current label.</p>
+</div>
+</div>
+</main>
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <span>© 2026 Vicky Hao Group LLC · PetScore — Austin, Texas</span>
+    <span>Free forever · Scores never for sale · Not veterinary advice</span>
+  </div>
+</footer>
+</body>
+</html>
