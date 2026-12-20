@@ -6,7 +6,7 @@
 - [Add PetScore to Chrome](https://chromewebstore.google.com/detail/nnngpamalgnlgodhfagoekepodmddhmg): install the free extension from the Chrome Web Store.
 
 ## Scores
-- [All pet food scores](https://gopetscore.com/scores/): browse all 784 scored products A–Z, grouped by species and category.
+- [All pet food scores](https://gopetscore.com/scores/): browse all 850 scored products A–Z, grouped by species and category.
 - [Victor Classic Hi-Pro Plus score](https://gopetscore.com/scores/victor-classic-hi-pro-plus.html): see a 99/100 breakdown with no concerns found.
 - [Milk-Bone MaroSnacks score](https://gopetscore.com/scores/milk-bone-marosnacks-small.html): see a 20/100 breakdown with each concern listed separately.
 - [Wuffes 23-in-1 score](https://gopetscore.com/scores/wuffes-23-in-1-multivitamin-soft-chews-dog.html): see a supplement score that flags a front-of-pack claim the label does not support.
