@@ -37,31 +37,64 @@
       <a class="cta" id="installBtn" href="https://chromewebstore.google.com/detail/nnngpamalgnlgodhfagoekepodmddhmg">Add to Chrome — it's free</a>
       <div class="steps">
         <b>1.</b> Add PetScore to Chrome (free, no account).<br>
-        <b>2.</b> Open any pet product page at Chewy, PetSmart, Petco, Walmart, Target, or Amazon.<br>
-        <b>3.</b> Click the purple PetScore badge to see your first score — that credits your friend automatically.<br>
-        <b>4.</b> Already installed? <a href="/welcome.html" style="color:var(--taro-ink);font-weight:700;">Finish setup here</a> so your invite counts.
+        <b>2.</b> That's it — installing credits your friend automatically. This page confirms it below.<br>
+        <b>3.</b> Then open any pet product page at Chewy, PetSmart, Petco, Walmart, Target, or Amazon and click the purple PetScore badge to see your first score.
       </div>
       <div class="codechip" id="codeChip">Your friend's invite code: <b id="codeText"></b><br>
-      <span class="note">Counting is automatic — after installing, open any pet product page and click the PetScore badge, and that first score credits your friend. This code is just a backup: if the automatic count ever misses, enter it in PetScore Settings so your friend still gets credit.</span></div>
-      <p class="note">Free forever. No account, no email. Your friend gets a fun reward when you check your first score — that's the whole deal.</p>
+      <span class="note" id="countStatus">Counting is automatic — once PetScore is installed, your friend gets credit right away. This code is just a backup: if the automatic count ever misses, enter it in PetScore Settings so your friend still gets credit.</span></div>
+      <p class="note">Free forever. No account, no email. Your friend gets a fun reward when you install — that's the whole deal.</p>
     </div>
     <p class="foot">PetScore scores are from ingredient labels. For education only — not veterinary advice.<br>
     <a href="/" style="color:var(--taro-ink);">gopetscore.com</a></p>
   </div>
 <script>
-  /* Invite landing: remember the ref code so the welcome step (and the
-     extension, via the welcome page) can credit the inviter. Stored in
-     localStorage + a first-party cookie; nothing else is tracked. */
+  /* Invite landing: remember the ref code, then watch for the extension
+     to appear. The moment PetScore is installed, hand it the code and
+     credit the inviter — installing alone counts, no score view and
+     no extra clicks (2026-12-19). Stored in localStorage + a
+     first-party cookie; nothing else is tracked. */
   (function () {
+    var WORKER_URL = 'https://petscore-referral.urbanmoonlightcorp.workers.dev';
+    var EXT_ID = 'nnngpamalgnlgodhfagoekepodmddhmg'; // PetScore on the Chrome Web Store
     var params = new URLSearchParams(location.search);
     var ref = (params.get('ref') || '').trim().toUpperCase();
-    if (/^[A-Z]{4}[0-9][A-Z][0-9]$/.test(ref)) {
-      try { localStorage.setItem('petscore-ref', ref); } catch (e) {}
-      document.cookie = 'petscore_ref=' + encodeURIComponent(ref) +
-        '; Max-Age=' + (60 * 60 * 24 * 90) + '; Path=/; SameSite=Lax';
-      document.getElementById('codeText').textContent = ref;
-      document.getElementById('codeChip').style.display = 'block';
+    if (!/^[A-Z]{4}[0-9][A-Z][0-9]$/.test(ref)) return;
+    try { localStorage.setItem('petscore-ref', ref); } catch (e) {}
+    document.cookie = 'petscore_ref=' + encodeURIComponent(ref) +
+      '; Max-Age=' + (60 * 60 * 24 * 90) + '; Path=/; SameSite=Lax';
+    document.getElementById('codeText').textContent = ref;
+    document.getElementById('codeChip').style.display = 'block';
+
+    var statusEl = document.getElementById('countStatus');
+    var done = false;
+    function credit(installId) {
+      fetch(WORKER_URL + '/ref/credit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: ref, install_id: installId })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && (j.credited || j.reason === 'already_credited')) {
+          done = true;
+          statusEl.textContent = 'Done — your friend just got credit. Thank you! 🐾 Now try your first score on any pet product page.';
+        }
+      }).catch(function () { /* extension-side credit is the backup path */ });
     }
+    function tryHandoff() {
+      if (done) return;
+      try {
+        chrome.runtime.sendMessage(EXT_ID, { type: 'petscore-ref', code: ref }, function (resp) {
+          if (chrome.runtime.lastError) return; // not installed yet
+          if (resp && resp.ok && resp.install_id) credit(resp.install_id);
+        });
+      } catch (e) { /* chrome.runtime unavailable (non-Chrome) */ }
+    }
+    tryHandoff();
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (done || tries > 60) { clearInterval(timer); return; }
+      tryHandoff();
+    }, 3000);
   })();
 </script>
 </body>

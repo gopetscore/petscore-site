@@ -74,13 +74,13 @@
       return;
     }
 
-    /* Hand the ref to the extension (it stores it and credits the inviter
-       after your first score), and — since the extension replies with its
-       install id — also POST the credit right away. The worker dedupes
-       per install, so the two paths can never double-count. */
+    /* Hand the ref to the extension and POST the credit right away —
+       installing alone counts, no score view needed (2026-12-19). The
+       worker dedupes per install, so the two paths can never
+       double-count. */
     function creditNow(installId) {
       if (!installId || WORKER_URL.indexOf('PLACEHOLDER') >= 0) {
-        show('Invite code <b>' + ref + '</b> saved. Check your first score and your friend gets their reward.');
+        show('Invite code <b>' + ref + '</b> saved — your friend gets credit automatically.');
         return;
       }
       fetch(WORKER_URL + '/ref/credit', {
@@ -91,10 +91,10 @@
         if (out && (out.credited || out.reason === 'already_credited')) {
           show('Invite counted — <b>thank you!</b> Your friend just unlocked their Pet Badge. 🐾');
         } else {
-          show('Invite code <b>' + ref + '</b> saved. Check your first score and your friend gets their reward.');
+          show('Invite code <b>' + ref + '</b> saved. your friend gets credit automatically.');
         }
       }).catch(function () {
-        show('Invite code <b>' + ref + '</b> saved. Check your first score and your friend gets their reward.');
+        show('Invite code <b>' + ref + '</b> saved. your friend gets credit automatically.');
       });
     }
 
@@ -102,16 +102,16 @@
       try {
         chrome.runtime.sendMessage(EXT_ID, { type: 'petscore-ref', code: ref }, function (resp) {
           if (chrome.runtime.lastError || !resp) {
-            show('Invite code <b>' + ref + '</b> saved. After installing PetScore, check your first score and your friend gets their reward.');
+            show('Invite code <b>' + ref + '</b> saved. Once PetScore is installed, your friend gets credit automatically.');
             return;
           }
           creditNow(resp.install_id);
         });
       } catch (e) {
-        show('Invite code <b>' + ref + '</b> saved. Check your first score and your friend gets their reward.');
+        show('Invite code <b>' + ref + '</b> saved. your friend gets credit automatically.');
       }
     } else {
-      show('Invite code <b>' + ref + '</b> saved. After installing PetScore, check your first score and your friend gets their reward.');
+      show('Invite code <b>' + ref + '</b> saved. Once PetScore is installed, your friend gets credit automatically.');
     }
   })();
 </script>
